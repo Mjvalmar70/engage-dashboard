@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================================================
+   ENGAGE DASHBOARD — Global Styles
+   isEazy Design System — Dark Executive Edition
+   ================================================================ */
+
+/* CSS Custom Properties — isEazy palette adaptada a tema oscuro */
+:root {
+  /* Fondos */
+  --color-bg:      #0F0A1E;           /* Navy isEazy — fondo principal */
+  --color-surface: #1A1030;           /* Superficie de tarjetas */
+  --color-border:  rgba(255,255,255,0.07);
+
+  /* isEazy brand */
+  --color-primary:  #EB1C79;          /* Pink isEazy */
+  --color-violet:   #3B189B;          /* Violet isEazy */
+  --color-gradient: linear-gradient(135deg, #EB1C79, #3B189B);
+
+  /* Funcionales */
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-accent:  #F472B6;           /* Pink claro — highlights */
+
+  /* Texto */
+  --color-text:       #F0EEF8;
+  --color-text-muted: #94A3B8;
+
+  /* Soft backgrounds (para badges en modo oscuro) */
+  --bg-pink-soft:   rgba(235,28,121,0.15);
+  --bg-violet-soft: rgba(59,24,155,0.20);
+  --bg-green-soft:  rgba(34,197,94,0.15);
+
+  /* Type colors por contenido */
+  --color-type-pdf:   #EB1C79;
+  --color-type-video: #A855F7;
+  --color-type-audio: #22C55E;
+  --color-type-test:  #F59E0B;
+  --color-type-other: #94A3B8;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(15,10,30,0.4), 0 4px 12px rgba(15,10,30,0.3);
+  --shadow-md: 0 4px 16px rgba(15,10,30,0.5), 0 1px 3px rgba(15,10,30,0.4);
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Work Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Dot grid background — tono violeta isEazy */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(235,28,121,0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glow ambiental isEazy en el fondo */
+body::after {
+  content: '';
+  position: fixed;
+  top: -20%;
+  left: -10%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(235,28,121,0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Tipografía — Work Sans para todo */
+h1, h2, h3, h4, h5 {
+  font-family: 'Work Sans', system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(235,28,121,0.2); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(235,28,121,0.4); }
+
+/* Card surface */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+/* Section label */
+.section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+/* Section title */
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+/* Gradiente isEazy en texto */
+.text-gradient {
+  background: var(--color-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Transiciones */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease, transform 0.3s ease; }
+.fade-enter-from  { opacity: 0; transform: translateY(8px); }
+.fade-leave-to    { opacity: 0; transform: translateY(-8px); }
+
+/* Accordion */
+.accordion-enter-active, .accordion-leave-active {
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  overflow: hidden;
+}
+.accordion-enter-from, .accordion-leave-to { max-height: 0; opacity: 0; }
+.accordion-enter-to, .accordion-leave-from { max-height: 300px; opacity: 1; }
+
+/* Glow hover — isEazy pink */
+.glow-hover { transition: box-shadow 0.3s ease, border-color 0.3s ease; }
+.glow-hover:hover {
+  box-shadow: 0 0 0 1px rgba(235,28,121,0.35), 0 0 28px rgba(235,28,121,0.1);
+  border-color: rgba(235,28,121,0.3);
+}
+
+/* Type badge */
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.type-badge--pdf   { background: rgba(235,28,121,0.15); color: #EB1C79; }
+.type-badge--video { background: rgba(168,85,247,0.15);  color: #A855F7; }
+.type-badge--audio { background: rgba(34,197,94,0.15);   color: #22C55E; }
+.type-badge--test  { background: rgba(245,158,11,0.15);  color: #F59E0B; }
+.type-badge--other { background: rgba(148,163,184,0.12); color: #94A3B8; }
